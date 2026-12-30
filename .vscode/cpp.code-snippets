@@ -39,7 +39,9 @@
         "using vvvll = vector<vvll>;",
         "using vs = vector<string>;",
         "using vpii = vector<pii>;",
+        "using vvpii = vector<vpii>;",
         "using vpll = vector<pll>;",
+        "using vvpll = vector<vpll>;",
         "using vb = vector<bool>;",
         "using vvb = vector<vb>;",
         "// unordered set",
@@ -49,21 +51,20 @@
         "template<class T>",
         "using min_priority_queue = priority_queue<T, vector<T>, greater<T>>;",
         "",
-        "#define pb push_back",
         "#define mp make_pair",
         "#define um unordered_map",
-        "#define YESNO(bool) if(bool){cout<<\"YES\"<<endl;}else{cout<<\"NO\"<<endl;}",
-        "#define yesno(bool) if(bool){cout<<\"yes\"<<endl;}else{cout<<\"no\"<<endl;}",
-        "#define YesNo(bool) if(bool){cout<<\"Yes\"<<endl;}else{cout<<\"No\"<<endl;}",
+        "#define YESNO(bool) if(bool){cout<<\"YES\"<<'\\n';}else{cout<<\"NO\"<<'\\n';}",
+        "#define yesno(bool) if(bool){cout<<\"yes\"<<'\\n';}else{cout<<\"no\"<<'\\n';}",
+        "#define YesNo(bool) if(bool){cout<<\"Yes\"<<'\\n';}else{cout<<\"No\"<<'\\n';}",
         "#define all(v) v.begin(),v.end()",
         "#define rall(v) v.rbegin(),v.rend()",
         "#define SUM(v) accumulate(all(v),0LL) ",
         "#define MIN(v) *min_element(all(v))",
         "#define MAX(v) *max_element(all(v))",
-        "#define SORT(v) sort(all(v));",
-        "#define RSORT(v) sort(rall(v));",
-        "#define REV(v) reverse(all(v));",
-        "#define SIZ(v) int(v.size());",
+        "#define SORT(v) sort(all(v))",
+        "#define RSORT(v) sort(rall(v))",
+        "#define REV(v) reverse(all(v))",
+        "#define SIZ(v) int(v.size())",
         "#define DEC(v) for(auto& i:v){i--;}",
         "#define INC(v) for(auto& i:v){i++;}",
         "#define pf push_front",
@@ -77,16 +78,10 @@
         "#else",
         "#define debug(...) void(0);",
         "#endif",
-        "#define UNIQUE(v) v.erase( unique(v.begin(), v.end()), v.end() );",
+        "#define UNIQUE(v) v.erase( unique(v.begin(), v.end()), v.end() )",
         "#define itn int",
         "#define stirng string",
         "#define pritn print",
-        "",
-        "// キーボードの1~4キーが壊れた",
-        "#define one 1",
-        "#define two 2",
-        "#define three 3",
-        "#define four 4",
         "",
         "/* REP macro */",
         "#define reps(i, a, n) for (ll i = (a); i < (ll)(n); ++i)",
@@ -98,8 +93,8 @@
         "",
         "/* func */",
         "inline int ctoi(char c) {return c - '0';}",
-        "template <typename T> inline int lb_itr(vector<T> v,T a){return lower_bound(all(v),a)-v.begin();}",
-        "template <typename T> inline int ub_itr(vector<T> v,T a){return upper_bound(all(v),a)-v.begin();}",
+        "template <typename T> inline int lb_itr(const vector<T>& v,T a){return lower_bound(all(v),a)-v.begin();}",
+        "template <typename T> inline int ub_itr(const vector<T>& v,T a){return upper_bound(all(v),a)-v.begin();}",
         "",
         "// 第一引数と第二引数を比較し、第一引数(a)をより大きい/小さい値に上書き",
         "template <typename T> inline bool chmin(T& a, const T& b) {bool compare = a > b; if (a > b) a = b; return compare;}",
@@ -116,13 +111,13 @@
         "template <typename T>",
         "ostream &operator<<(ostream &os, const vector<T> &v) { for (int i = 0; i < (int)v.size(); i++) { os << v[i] << (i + 1 != (int)v.size() ? \" \": \"\");}return os;}",
         "template <typename T>",
-        "ostream &operator<<(ostream &os, const vector<vector<T>> &v) { for (int i = 0; i < (int)v.size(); i++) { os << v[i] << endl;} return os;}",
+        "ostream &operator<<(ostream &os, const vector<vector<T>> &v) { for (int i = 0; i < (int)v.size(); i++) { os << v[i] << '\\n';} return os;}",
         "template <typename T>",
-        "ostream &operator<<(ostream &os, const vector<vector<vector<T>>> &v) { for (int i = 0; i < (int)v.size(); i++) { os << \"i = \" << i << endl; os << v[i];}return os;}",
+        "ostream &operator<<(ostream &os, const vector<vector<vector<T>>> &v) { for (int i = 0; i < (int)v.size(); i++) { os << \"i = \" << i << '\\n'; os << v[i];}return os;}",
         "template <typename T>",
         "istream &operator>>(istream &is, vector<T> &v) { for (T &in : v) is >> in; return is; }",
         "template <typename T, typename S>",
-        "ostream &operator<<(ostream &os, const map<T, S> &mp) { for (auto &[key, val] : mp) { os << key << \":\" << val << \" \";} return os;}",
+        "ostream &operator<<(ostream &os, const map<T, S> &m) { for (auto &[key, val] : m) { os << key << \":\" << val << \" \";} return os;}",
         "template <typename T>",
         "ostream &operator<<(ostream &os, const set<T> &st) { auto itr = st.begin(); for (int i = 0; i < (int)st.size(); i++) {os << *itr << (i + 1 != (int)st.size() ? \" \": \"\");itr++;}return os;}",
         "template <typename T>",
@@ -136,6 +131,7 @@
         "template <class T, class Container, class Compare>",
         "ostream &operator<<(ostream &os, priority_queue<T, Container, Compare> pq) { while (pq.size()) {os << pq.top() << \" \";pq.pop();}return os;}",
         "template <typename T> inline void print(const T& a){cout << a << '\\n';return;}",
+        "template <typename T, typename... Ts> inline void print(const T& a, const Ts&... b){cout << a << ' '; print(b...);}",
         "#define priturn(i) {print(i);return;}",
         "/*",
         "OK、ACゲット。",
@@ -144,7 +140,7 @@
         "      （  ´_ゝ`）  /     ⌒i",
         "     ／      ＼         |  |",
         "____/       /￣￣￣￣/  |",
-        "___(__ﾆつ/   FMV   / .| .|________",
+        "___(__ﾆつ  / FMV   / .| .|________",
         "       ＼/_______/  （u  ⊃",
         "           ｶﾞｶﾞｶﾞｶﾞ・・・・",
         "--------------------------------------------------------",
@@ -161,99 +157,187 @@
 			"rep(i,$3) cin >> $2[i];",
 			""
 		],
-		"description": "inputvec",
+		"description": "1次元vector入力",
 		"prefix": "ivec"
+	},
+	"inputvll": {
+		"body": [
+			"vll ${1:A}(${2:N});",
+			"cin >> $1;"
+		],
+		"description": "vll 1次元配列入力",
+		"prefix": "ivll"
+	},
+	"input2dvec": {
+		"body": [
+			"vector<vector<${1:ll}>> ${2:A}(${3:H}, vector<$1>(${4:W}));",
+			"rep(i,$3) rep(j,$4) cin >> $2[i][j];"
+		],
+		"description": "2次元vector(行列)入力",
+		"prefix": "i2vec"
+	},
+	"inputgrid": {
+		"body": [
+			"vs ${1:S}(${2:H});",
+			"rep(i,$2) cin >> $1[i];"
+		],
+		"description": "文字グリッド入力",
+		"prefix": "igrid"
+	},
+	"inputvpll": {
+		"body": [
+			"vpll ${1:P}(${2:N});",
+			"rep(i,$2) cin >> $1[i].first >> $1[i].second;"
+		],
+		"description": "pair配列入力",
+		"prefix": "ivpll"
+	},
+	"inputtwovec": {
+		"body": [
+			"vll ${1:A}(${2:N}), ${3:B}($2);",
+			"rep(i,$2) cin >> $1[i] >> $3[i];"
+		],
+		"description": "2配列の交互入力",
+		"prefix": "ivecs"
 	},
 	"inputint": {
 		"body": [
 			"int ${1:N}; cin>>$1;"
 		],
-		"description": "inputint",
+		"description": "int 1個入力",
 		"prefix": "iint"
 	},
 	"inputtwoint": {
 		"body": [
 			"int ${1:N},${2:M}; cin>>$1>>$2;"
 		],
-		"description": "inputtwoint",
+		"description": "int 2個入力",
 		"prefix": "iints"
+	},
+	"inputthreeint": {
+		"body": [
+			"int ${1:N},${2:M},${3:K}; cin>>$1>>$2>>$3;"
+		],
+		"description": "int 3個入力",
+		"prefix": "iintss"
 	},
 	"inputstring": {
 		"body": [
 			"string ${1:S}; cin>>$1;"
 		],
-		"description": "inputstring",
+		"description": "string 1個入力",
 		"prefix": "istr"
 	},
 	"inputchar": {
 		"body": [
 			"char ${1:c}; cin>>$1;"
 		],
-		"description": "inputchar",
+		"description": "char 1個入力",
 		"prefix": "ichar"
 	},
 	"inputll": {
 		"body": [
 			"ll ${1:N}; cin>>$1;"
 		],
-		"description": "inputll",
+		"description": "ll 1個入力",
 		"prefix": "ill"
 	},
 	"inputtwoll": {
 		"body": [
 			"ll ${1:N},${2:M}; cin>>$1>>$2;"
 		],
-		"description": "inputtwoll",
+		"description": "ll 2個入力",
 		"prefix": "ills"
 	},
-    "inputthreell": {
+	"inputthreell": {
 		"body": [
 			"ll ${1:N},${2:M},${3:K}; cin>>$1>>$2>>$3;"
 		],
-		"description": "inputthreell",
+		"description": "ll 3個入力",
 		"prefix": "illss"
 	},
 	"inputdouble": {
 		"body": [
 			"double ${1:D}; cin>>$1;"
 		],
-		"description": "inputdouble",
+		"description": "double 1個入力",
 		"prefix": "idouble"
 	},
 	"inputtwodouble": {
 		"body": [
 			"double ${1:D},${2:E}; cin>>$1>>$2;"
 		],
-		"description": "inputtwodouble",
+		"description": "double 2個入力",
 		"prefix": "idoubles"
 	},
-    "iugraph": {
-        "prefix": "iugraph",
-        "body": [
-            "vvll G(${1:N});",
-            "rep(i,${2:M}){",
-            "   ll a,b; cin>>a>>b;",
-            "   a--;",
-            "   b--;",
-            "   G[a].pb(b);",
-            "   G[b].pb(a);",
-            "}",
-        ],
-        "description": "input undirected graph"
-    },
-    "idgraph": {
-        "prefix": "idgraph",
-        "body": [
-            "vvll G(${1:N});",
-            "rep(i,${2:M}){",
-            "   ll a,b; cin>>a>>b;",
-            "   a--;",
-            "   b--;",
-            "   G[a].pb(b);",
-            "}",
-        ],
-        "description": "input directed graph"
-    },
+	"iugraph": {
+		"prefix": "iugraph",
+		"body": [
+			"vvll G(${1:N});",
+			"rep(i,${2:M}){",
+			"   ll a,b; cin>>a>>b;",
+			"   a--;",
+			"   b--;",
+			"   G[a].pb(b);",
+			"   G[b].pb(a);",
+			"}",
+		],
+		"description": "無向グラフ入力(0-indexed)"
+	},
+	"idgraph": {
+		"prefix": "idgraph",
+		"body": [
+			"vvll G(${1:N});",
+			"rep(i,${2:M}){",
+			"   ll a,b; cin>>a>>b;",
+			"   a--;",
+			"   b--;",
+			"   G[a].pb(b);",
+			"}",
+		],
+		"description": "有向グラフ入力(0-indexed)"
+	},
+	"iuwgraph": {
+		"prefix": "iuwgraph",
+		"body": [
+			"vvpll G(${1:N});",
+			"rep(i,${2:M}){",
+			"   ll a,b,c; cin>>a>>b>>c;",
+			"   a--;",
+			"   b--;",
+			"   G[a].eb(b,c);",
+			"   G[b].eb(a,c);",
+			"}",
+		],
+		"description": "重み付き無向グラフ入力(0-indexed)"
+	},
+	"idwgraph": {
+		"prefix": "idwgraph",
+		"body": [
+			"vvpll G(${1:N});",
+			"rep(i,${2:M}){",
+			"   ll a,b,c; cin>>a>>b>>c;",
+			"   a--;",
+			"   b--;",
+			"   G[a].eb(b,c);",
+			"}",
+		],
+		"description": "重み付き有向グラフ入力(0-indexed)"
+	},
+	"itree": {
+		"prefix": "itree",
+		"body": [
+			"vvll G(${1:N});",
+			"rep(i,$1-1){",
+			"   ll a,b; cin>>a>>b;",
+			"   a--;",
+			"   b--;",
+			"   G[a].pb(b);",
+			"   G[b].pb(a);",
+			"}",
+		],
+		"description": "木入力(0-indexed)"
+	},
 	"meguru_binary_search": {
 		"body": [
 			"// めぐる式二分探索",
@@ -271,7 +355,7 @@
 			"}",
 			""
 		],
-		"description": "meguru_binary_search",
+		"description": "めぐる式二分探索 / Meguru-style Binary Search : 条件を満たす境界のインデックスを二分探索で求める",
 		"prefix": "meguru_binary_search"
 	},
 	"uf": {
@@ -337,7 +421,7 @@
             "};",
 			""
 		],
-		"description": "UnionFind木"
+		"description": "Union-Find木 / Disjoint Set Union (Union-Find) : 要素のグループ併合と同一集合判定を行うデータ構造"
 	},
     "segtree_template": {
         "prefix": "segtree_template",
@@ -353,7 +437,7 @@
             "    return ${3:LINF};",
             "}",
         ],
-        "description": "ACLのsegmenttreeを使うための下準備"
+        "description": "セグメント木（ACL用ひな形） / Segment Tree Template (ACL) : ACLのsegtreeに必要なモノイドの演算opと単位元eの定義"
     },
     "lazysegtree_template": {
         "prefix": "lazysegtree_template",
@@ -385,7 +469,7 @@
             "    return ${7:0};",
             "}",
         ],
-        "description": "ACLでlazysegtreeを使うための下準備"
+        "description": "遅延セグメント木（ACL用ひな形） / Lazy Segment Tree Template (ACL) : ACLのlazy_segtreeに必要なop・e・mapping・composition・idの定義"
     },
 
 	"iscross": {
@@ -400,7 +484,7 @@
 			"  return t1*t2 < 0.0 && t3*t4 < 0.0;",
 			"}"
 		],
-		"description": "二点を結ぶ線分同士が交わるかどうか"
+		"description": "線分交差判定 / Segment Intersection Check : 2つの線分同士が交わるかどうかを判定する"
 	},
 	"nck": {
 		"prefix": "nck",
@@ -423,7 +507,7 @@
 			"}",
 			""
 		],
-		"description": "重複なし組み合わせ"
+		"description": "二項係数（素朴） / Binomial Coefficient (nCk) : 重複なしの組み合わせnCkをMODの下で計算する"
 	},
 	"Priority_Sum": {
 		"prefix": "Priority_Sum",
@@ -511,7 +595,7 @@
 			"using MinimumSum = PrioritySumStructure< T, less< T >, greater< T > >;",
 			""
 		],
-		"description": "スライド区間内の小さい・大きい順にK個の和"
+		"description": "上位・下位K個の和 / Priority Sum Structure : 集合内の小さい順・大きい順にK個の和を挿入・削除しながら管理するデータ構造"
 	},
 	"isPrime": {
 		"prefix": "isPrime",
@@ -536,7 +620,7 @@
 			"    return true;",
 			"}"
 		],
-		"description": "素数判定"
+		"description": "素数判定 / Primality Test : 試し割り法で整数が素数かどうかを判定する"
 	},
 	"powmod": {
 		"prefix": "powmod",
@@ -549,7 +633,7 @@
 			"    return res;",
 			"}"
 		],
-		"description": ""
+		"description": "累乗（MOD） / Modular Exponentiation : xのy乗をMODで割った余りを計算する"
 	},
 	"tmpy": {
         "prefix": "tmpy",
@@ -860,7 +944,7 @@
             "    return ret;",
             "}",
         ],
-        "description": "ランレングス圧縮"
+        "description": "ランレングス圧縮 / Run-Length Encoding : 文字列の連続する同じ文字を(文字, 個数)の組に圧縮する"
     },
 	"2DSegmentTree": {
         "prefix": "2DSegmentTree",
@@ -941,7 +1025,7 @@
             "  }",
             "};",
         ],
-        "description": "二次元セグメント木"
+        "description": "二次元セグメント木 / 2D Segment Tree : 一点更新と長方形区間[(h1,w1),(h2,w2))のモノイド積クエリを処理するデータ構造"
     },
 	"2DCultivateSum": {
         "prefix": "2DCultivateSum",
@@ -964,7 +1048,7 @@
             "    }",
             "};",
         ],
-        "description": "二次元累積和"
+        "description": "二次元累積和 / 2D Cumulative Sum : 前処理後に長方形区間[x1,x2)*[y1,y2)の和をO(1)で求めるデータ構造"
     },
     "lpck": {
         "prefix": "lpck",
@@ -992,7 +1076,7 @@
             "    }",
             "}",
         ],
-        "description": "最大公約数"
+        "description": "最大公約数 / Greatest Common Divisor (GCD) : ユークリッドの互除法で2つの整数の最大公約数を求める"
     },
     "dijkstra": {
         "prefix": "dijkstra",
@@ -1016,7 +1100,7 @@
             "    return dist;",
             "}",
         ],
-        "description": "ダイクストラ法"
+        "description": "ダイクストラ法 / Dijkstra's Algorithm : 優先度付きキューを用いて非負重み付きグラフの単一始点最短経路を求める"
     },
     "factorize": {
         "prefix": "factorize",
@@ -1036,7 +1120,7 @@
             "    return res;",
             "}",
         ],
-        "description": "素因数分解"
+        "description": "素因数分解 / Prime Factorization : 試し割り法で整数を(素因数, 指数)の組に分解する"
     },
     "enum_divisors": {
         "prefix": "enum_divisors",
@@ -1054,7 +1138,7 @@
             "    return res;",
             "}",
         ],
-        "description": "約数を昇順に列挙する"
+        "description": "約数列挙 / Divisor Enumeration : 整数の約数をすべて求めて昇順に返す"
     },
     "fps_opt": {
         "prefix": "fps_opt",
@@ -1232,7 +1316,7 @@
             "using sfps = vector<pair<int, mint>>;",
             "",
         ],
-        "description": "optさんのFPSライブラリ"
+        "description": "形式的冪級数 / Formal Power Series (FPS) : modint998244353上で逆元・疎な乗除算・評価などを行うoptさんのFPSライブラリ"
     },
     "Geometry": {
         "prefix": "Geometry",
@@ -1850,7 +1934,7 @@
             "    }",
             "}",
         ],
-        "description": "幾何ライブラリ"
+        "description": "幾何ライブラリ / Computational Geometry : 点・直線・線分・円・多角形や凸包・交点・最近点対などを扱う二次元幾何ライブラリ"
     },
     "RollingHash": {
         "prefix": "RollingHash",
@@ -1905,7 +1989,7 @@
             "using RH = RollingHash< 1000000007 >;",
             "",
         ],
-        "description": "Luzhiledさんのローリングハッシュ"
+        "description": "ローリングハッシュ / Rolling Hash : 文字列の部分ハッシュ取得・結合・LCP計算を行うLuzhiledさんのライブラリ"
     },
     "Compress-zaatsu": {
         "prefix": "Compress-zaatsu",
@@ -1954,7 +2038,7 @@
             "  }",
             "};",
         ],
-        "description": "Luzhiledさんの座標圧縮"
+        "description": "座標圧縮 / Coordinate Compression : 値集合をソート・重複排除して0始まりの連番に変換するLuzhiledさんのライブラリ"
     },
     "nekoset_mex": {
         "prefix": "nekoset_mex",
@@ -2035,7 +2119,7 @@
             "  }",
             "};",
         ],
-        "description": "mexを求めるデータ構造"
+        "description": "MEX管理データ構造 / nekoset (MEX) : 要素の挿入・削除・変更を行いながら指定値以上の最小非負整数(mex)を求める"
     },
     "Mo": {
         "prefix": "Mo",
@@ -2077,7 +2161,7 @@
             "  }",
             "};",
         ],
-        "description": "クエリ平方分割"
+        "description": "Moのアルゴリズム / Mo's Algorithm : 区間クエリを平方分割で並べ替えてオフライン処理する"
     },
     "Sousya": {
         "prefix": "Sousya",
@@ -2105,7 +2189,7 @@
             "   return res;",
             "}",
         ],
-        "description": ""
+        "description": "操車場アルゴリズム / Shunting-yard Algorithm : 中置記法の数式を逆ポーランド記法へ変換する"
     },
         "COM": {
         "prefix": "COM",
@@ -2137,7 +2221,7 @@
             "    }",
             "};",
         ],
-        "description": "nCk mod pを求める"
+        "description": "二項係数（前計算） / Binomial Coefficient (COM) : 階乗と逆元の前計算を用いてnCk mod pをO(1)で求める（mint必須）"
     },
         "functional_graph": {
         "prefix": "functional_graph",
@@ -2230,7 +2314,7 @@
             "     }",
             " };",
         ],
-        "description": "functional graphの閉路検出ライブラリ"
+        "description": "Functional Graph閉路検出 / Cycle Detection in Functional Graph : Functional Graph上の閉路を検出・復元する (https://drken1215.hatenablog.com/entry/2024/06/09/231700)"
     },
         "kth_root": {
         "prefix": "kth_root",
@@ -2266,6 +2350,6 @@
             "    return res;",
             "}",
         ],
-        "description": "整数NのK乗根を求める https://drken1215.hatenablog.com/entry/2024/07/07/020716"
+        "description": "K乗根（整数） / Integer K-th Root : 64ビット符号なし整数NのK乗根の切り捨てを求める (https://drken1215.hatenablog.com/entry/2024/07/07/020716)"
     },
 }
